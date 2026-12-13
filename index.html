@@ -3,98 +3,334 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- 1. НАЗВАНИЕ ВКЛАДКИ В БРАУЗЕРЕ -->
   <title>r6u90 — Официальный сайт</title>
-
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    :root {
+      --yellow: #ffd60a;
+      --cyan: #00f5d4;
+      --purple: #9b5de5;
+      --green: #00ff66;
+      --white: #ffffff;
+      --red: #ff2a5f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
     body {
-      /* 2. ФОН САЙТА (можешь поменять #1f1f2e и #0d0d12 на другие коды цветов) */
-      background: radial-gradient(circle at top, #1f1f2e 0%, #0d0d12 100%);
-      color: #ffffff;
+      background-color: #09090e;
+      color: var(--white);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px;
+      overflow-x: hidden;
+      position: relative;
     }
+
+    /* Анимированные неоновые сферы на фоне */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.55;
+      animation: floatOrb 12s infinite alternate ease-in-out;
+    }
+
+    .orb-1 { width: 320px; height: 320px; background: var(--purple); top: -60px; left: -60px; animation-duration: 11s; }
+    .orb-2 { width: 280px; height: 280px; background: var(--cyan); bottom: -50px; right: -40px; animation-duration: 14s; animation-delay: -2s; }
+    .orb-3 { width: 240px; height: 240px; background: var(--red); top: 45%; left: 65%; animation-duration: 13s; animation-delay: -4s; }
+    .orb-4 { width: 220px; height: 220px; background: var(--yellow); bottom: 15%; left: 5%; animation-duration: 15s; animation-delay: -6s; }
+    .orb-5 { width: 200px; height: 200px; background: var(--green); top: 10%; right: 15%; animation-duration: 12s; animation-delay: -3s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -45px) scale(1.15); }
+      100% { transform: translate(-30px, 30px) scale(0.95); }
+    }
+
+    /* Главная карточка с появлением */
     .card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border-radius: 24px;
+      position: relative;
+      z-index: 1;
+      background: rgba(18, 18, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 28px;
       padding: 40px 28px;
       max-width: 440px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(255, 255, 255, 0.05);
+      animation: cardAppear 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Вращающаяся разноцветная рамка вокруг аватарки */
+    .avatar-ring {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4px;
+      animation: pulseAvatar 3s infinite ease-in-out;
+    }
+
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--yellow),
+        var(--green),
+        var(--cyan),
+        var(--purple),
+        var(--red),
+        var(--white),
+        var(--yellow)
+      );
+      animation: spinRing 3.5s linear infinite;
+      z-index: -1;
+    }
+
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--yellow),
+        var(--green),
+        var(--cyan),
+        var(--purple),
+        var(--red),
+        var(--yellow)
+      );
+      filter: blur(12px);
+      opacity: 0.7;
+      animation: spinRing 3.5s linear infinite;
+      z-index: -2;
+    }
+
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseAvatar {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
     .avatar {
-      width: 110px;
-      height: 110px;
+      width: 114px;
+      height: 114px;
       border-radius: 50%;
       object-fit: cover;
-      /* 3. ЦВЕТ ОБВОДКИ ВОКРУГ АВАТАРКИ */
-      border: 3px solid #ff2a5f;
-      margin-bottom: 16px;
-      background: #222;
+      background: #14141f;
+      border: 3px solid #12121c;
     }
-    h1 { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 8px; text-transform: lowercase; }
-    .bio { color: #a0a0b5; font-size: 15px; line-height: 1.5; margin-bottom: 28px; }
-    .links { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+
+    /* Переливающийся ник r6u90 */
+    h1 {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-transform: lowercase;
+      background: linear-gradient(90deg, var(--white), var(--cyan), var(--yellow), var(--green), var(--purple), var(--red), var(--white));
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 5s linear infinite;
+    }
+
+    @keyframes textShine {
+      to { background-position: 300% center; }
+    }
+
+    .bio {
+      color: #d0d0e0;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.2s;
+    }
+
+    /* Кнопки с анимацией вылета и бликом */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
     .btn {
+      position: relative;
       display: block;
-      padding: 15px 20px;
-      border-radius: 14px;
+      padding: 16px 20px;
+      border-radius: 16px;
       text-decoration: none;
-      color: #fff;
-      font-weight: 600;
+      color: var(--white);
+      font-weight: 700;
       font-size: 16px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.2s, background 0.2s;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeUp 0.5s ease forwards;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, border-color 0.25s, background 0.25s;
     }
-    .btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.15); }
-    /* 4. ЦВЕТ ГЛАВНОЙ КНОПКИ YOUTUBE */
-    .btn-yt { background: #ff0033; border-color: #ff0033; }
-    .btn-yt:hover { background: #d9002b; }
+
+    /* Очередность появления кнопок */
+    .btn:nth-child(1) { animation-delay: 0.3s; }
+    .btn:nth-child(2) { animation-delay: 0.42s; }
+    .btn:nth-child(3) { animation-delay: 0.54s; }
+    .btn:nth-child(4) { animation-delay: 0.66s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Эффект светового блика по кнопке */
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.6s ease;
+    }
+
+    .btn:hover::before {
+      left: 150%;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    /* Индивидуальная неоновая подсветка для каждой кнопки из твоей палитры */
+    .btn-red {
+      background: linear-gradient(135deg, rgba(255, 42, 95, 0.85), rgba(180, 15, 55, 0.9));
+      border-color: var(--red);
+      box-shadow: 0 6px 20px rgba(255, 42, 95, 0.35);
+    }
+    .btn-red:hover { box-shadow: 0 10px 28px rgba(255, 42, 95, 0.7); }
+
+    .btn-cyan:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 8px 25px rgba(0, 245, 212, 0.45);
+      background: rgba(0, 245, 212, 0.14);
+    }
+
+    .btn-purple:hover {
+      border-color: var(--purple);
+      box-shadow: 0 8px 25px rgba(155, 93, 229, 0.5);
+      background: rgba(155, 93, 229, 0.18);
+    }
+
+    .btn-yellow-green:hover {
+      border-color: var(--yellow);
+      box-shadow: 0 8px 25px rgba(0, 255, 102, 0.4);
+      background: linear-gradient(135deg, rgba(255, 214, 10, 0.18), rgba(0, 255, 102, 0.18));
+    }
+
+    /* Блок контактов */
     .collab {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding-top: 20px;
       font-size: 13px;
-      color: #88889e;
+      color: #a0a0b8;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.8s;
     }
-    .collab a { color: #ffffff; text-decoration: underline; }
+
+    .collab a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+
+    .collab a:hover {
+      color: var(--yellow);
+      text-shadow: 0 0 10px rgba(255, 214, 10, 0.6);
+    }
   </style>
 </head>
 <body>
+
+  <!-- Плавающие неоновые пятна на фоне -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
   <div class="card">
+    <!-- Аватарка в крутящейся разноцветной рамке -->
+    <div class="avatar-ring">
+      <img src="avatar.png" alt="r6u90" class="avatar">
+    </div>
     
-    <!-- 5. АВАТАРКА: закинь свою картинку в ту же папку на GitHub и назови её avatar.jpg (или впиши сюда прямую ссылку на фото) -->
-    <img src="avatar.png" alt="r6u90" class="avatar">
-    
-    <!-- 6. ТВОЙ НИК (не трогаем, строго с маленькой) -->
+    <!-- Твой ник строго с маленькой буквы -->
     <h1>r6u90</h1>
     
-    <!-- 7. ОПИСАНИЕ О СЕБЕ: замени текст между <p class="bio"> и </p> на свой -->
+    <!-- ТВОЁ ОПИСАНИЕ: поменяй текст ниже на свой -->
     <p class="bio">Привет! Я снимаю видео про игры, челленджи и технологии. Подписывайся, чтобы не пропускать новые ролики и стримы!</p>
     
     <div class="links">
-      <!-- 8. ССЫЛКИ НА СОЦСЕТИ: вставляй свои ссылки внутрь кавычек после href="...", а текст кнопки меняй перед </a> -->
+      <!-- Кнопка 1 (Красная с неоновым свечением) -->
+      <a href="https://www.youtube.com/@R6u90_Official" target="_blank" class="btn btn-red">▶ Смотреть на YouTube</a>
       
-      <!-- Кнопка YouTube -->
-      <a href="https://www.youtube.com/@R6u90_Official" target="_blank" class="btn btn-yt">▶ Смотреть на YouTube</a>
-
-    <!-- 9. КОНТАКТЫ ДЛЯ РЕКЛАМЫ -->
-    <div class="collab">
-      По вопросам рекламы и сотрудничества:<br>
-      <!-- Почта: замени адрес в двух местах (после mailto: и сам текст ссылки) -->
-      <a href="mailto:ТВОЯ_ПОЧТА@gmail.com">ТВОЯ_ПОЧТА@gmail.com</a> или 
-      <!-- Телеграм для связи: вставь ссылку и свой @ник -->
-      <a href="https://t.me" target="_blank">@ТВОЙ_НИК в Telegram</a>
+      <!-- Кнопка 2 (Светится голубым при наведении) -->
+      <a href="ВСТАВЬ_ССЫЛКУ_НА_TELEGRAM" target="_blank" class="btn btn-cyan">✈ Telegram-канал</a>
+      
+      <!-- Кнопка 3 (Светится фиолетовым при наведении) -->
+      <a href="ВСТАВЬ_ССЫЛКУ_НА_TWITCH" target="_blank" class="btn btn-purple">🎮 Стримы на Twitch</a>
+      
+      <!-- Кнопка 4 (Переливается желтым и зеленым при наведении) -->
+      <a href="ВСТАВЬ_ССЫЛКУ_НА_ДОНАТЫ" target="_blank" class="btn btn-yellow-green">💸 Поддержать автора</a>
     </div>
 
+    <!-- КОНТАКТЫ ДЛЯ РЕКЛАМЫ -->
+    <div class="collab">
+      По вопросам рекламы и сотрудничества:<br>
+      <a href="mailto:ТВОЯ_ПОЧТА@gmail.com">ТВОЯ_ПОЧТА@gmail.com</a> или 
+      <a href="https://t.me" target="_blank">@ТВОЙ_НИК в Telegram</a>
+    </div>
   </div>
+
 </body>
 </html>
